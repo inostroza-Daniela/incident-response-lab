@@ -86,8 +86,8 @@ make test
 
 Qué corre en CI y qué es local:
 
-- **CI (`.github/workflows/ci.yml`)**: lint, tipos y pruebas en una matriz
-  ubuntu/macOS × Python 3.11/3.12, más la validación del `docker-compose` y de
+- **CI (`.github/workflows/ci.yml`)**: lint, tipos y pruebas en Ubuntu
+  con Python 3.11 y 3.12, más la validación del `docker-compose` y de
   los YAML de configuración. Las pruebas que cruzan la telemetría contra el motor
   del repo de reglas corren si la descarga de reglas tiene red; si no, se saltan.
 - **Local / a demanda (`.github/workflows/e2e-docker.yml`)**: el end-to-end con
