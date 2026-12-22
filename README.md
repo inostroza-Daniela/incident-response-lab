@@ -28,7 +28,7 @@ Las reglas propias (`[irlab] ...`) disparando en tiempo real sobre la telemetrí
 
 ![Eventos de detección en el dashboard, con las reglas irlab, su nivel y su ID](docs/img/dashboard-eventos.png)
 
- **Recorrido en video** (qué es, para qué sirve y cómo funciona): [ver el video explicativo](docs/media/incident-response-lab.mp4).
+**Recorrido en video** (qué es, para qué sirve y cómo funciona): [ver el video explicativo](docs/media/incident-response-lab.mp4).
 
 ## Arquitectura
 
@@ -64,6 +64,12 @@ make report                        # informe + sitio (site/index.html)
 
 Dashboard en `https://localhost:8443`. Guía completa en [`docs/uso.md`](docs/uso.md).
 
+### Kubernetes
+
+El laboratorio también se puede desplegar en Kubernetes con Kustomize (overlays
+`dev`, `staging` y `prod`). Requisitos y pasos en
+[`k8s/docs/README.md`](k8s/docs/README.md).
+
 ## Qué hace
 
 - **Topología reproducible** (`docker-compose.yml`): stack Wazuh + nodo monitoreado
@@ -91,14 +97,17 @@ incident-response-lab/
 ├── simulations/              generadores de telemetría (uno por técnica)
 ├── playbooks/                respuesta ANCI, una por detección
 ├── scripts/obtener-reglas.py descarga las reglas Sigma (commit fijado)
-├── tests/                    pruebas (se saltan las de Docker si no está)
+├── tests/                    pruebas (no necesitan Docker)
+├── k8s/                      manifiestos de Kubernetes (Kustomize)
 └── docs/                     arquitectura, conversión de reglas, guía de uso
 ```
 
 ## Pruebas y calidad
 
 ```bash
-pip install -e ".[dev]" && make lint && make test
+pip install -e ".[dev,verificacion]"
+python3 scripts/obtener-reglas.py
+make lint && make test
 ```
 
 Lint y formato con `ruff`, tipos con `mypy --strict`, pruebas con `pytest`. La
@@ -121,3 +130,10 @@ Las reglas Sigma se reutilizan del
 [`detection-engineering-lab`](https://github.com/inostroza-Daniela/detection-engineering-lab)
 (Detection Rule License 1.1). Este repo no las reescribe ni las versiona: las
 descarga del commit fijado y las convierte. El código del laboratorio es MIT.
+
+## Autoría y colaboraciones
+
+- **Daniela Inostroza Mancilla** · [GitHub](https://github.com/inostroza-Daniela):
+  autora del laboratorio.
+- **Nicolás Georger**: manifiestos de Kubernetes
+  ([#1](https://github.com/inostroza-Daniela/incident-response-lab/pull/1)).
